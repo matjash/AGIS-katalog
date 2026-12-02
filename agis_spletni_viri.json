@@ -1,16 +1,26 @@
 {
-  "opis": "Spletni viri za vtičnik AGIS. Datoteka je zraven kataloga v repozitoriju AGIS-katalog, da je naslov storitve mogoče popraviti brez nove različice vtičnika. AGIS vzame naslov od tod; če vir ne odgovori, poskusi z naslovom iz nastavitvene datoteke organizacije, nato s privzetim v vtičniku.",
-  "posodobljeno": "2026-12-01",
+  "opis": "Spletni viri za vtičnik AGIS. Datoteka je zraven kataloga v repozitoriju AGIS-katalog, da je naslov storitve mogoče popraviti brez nove različice vtičnika. AGIS vzame naslov od tod; če vir ne odgovori, poskusi z naslovom iz nastavitvene datoteke organizacije, nato s privzetim v vtičniku. Pri slojih ArcGIS lahko namesto naslova zapišete objekt z \"url\", \"sloj\" (ime sloja), \"tip\" (vrsta sloja, npr. Feature Layer) in \"geometrija\" (poligon, točka, linija): AGIS preveri, da je na naslovu res ta sloj, sicer ga poišče med sosednjimi storitvami.",
+  "posodobljeno": "2026-12-02",
   "viri": {
     "gurs_wfs_url": "https://ipi.eprostor.gov.si/wfs-si-gurs-kn/wfs",
-    "geohub_research_url": "https://geohub.gov.si/ags/rest/services/MK/MK_ARHEO/MapServer/3692",
-    "geohub_evrd_url": "https://geohub.gov.si/ags/rest/services/MK/MK_EVRD/MapServer/0",
+    "geohub_research_url": {
+      "url": "https://geohub.gov.si/ags/rest/services/MK/MK_ARHEO/MapServer/3692",
+      "sloj": "Vrste izvedenih arheoloških raziskav",
+      "tip": "Feature Layer",
+      "geometrija": "poligon"
+    },
+    "geohub_evrd_url": {
+      "url": "https://geohub.gov.si/ags/rest/services/MK/ISKD/MapServer/3317",
+      "sloj": "ISKD_EVRD",
+      "tip": "Feature Layer",
+      "geometrija": "poligon"
+    },
     "official_catalogue_url": "https://raw.githubusercontent.com/matjash/AGIS-katalog/main/agis_katalog.db"
   },
   "opombe": {
     "gurs_wfs_url": "GURS, WFS katastra nepremičnin (parcele, katastrske občine).",
     "geohub_research_url": "MK, eArheologija - vrste arheoloških raziskav (MapServer, sloj 3692).",
-    "geohub_evrd_url": "MK, eVRD - varstveni režimi kulturne dediščine (MapServer, sloj 0).",
+    "geohub_evrd_url": "MK, eVRD - varstveni režimi kulturne dediščine (ISKD, sloj 3317); prejšnja storitev MK_EVRD od 2. 12. 2026 zahteva žeton.",
     "official_catalogue_url": "Katalog AGIS (agis_katalog.db) v tem repozitoriju."
   }
 }
